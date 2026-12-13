@@ -25,7 +25,7 @@ disable-model-invocation: true
 ## 0. 사전 점검
 
 1. `.claude/blog-pipeline.json`을 읽는다.
-2. `git status --porcelain`이 비어 있어야 한다(`pipeline/`은 무시됨). 아니면 중단하고 사용자에게 알린다.
+2. `git status --porcelain`이 비어 있어야 한다(`pipeline/`은 무시됨). 단, 이전 폐기 처리로 생긴 `topics/` 변경은 허용한다. 그 외 변경이 있으면 중단하고 사용자에게 알린다.
 3. `main` 브랜치인지 확인하고 `git pull --ff-only`.
 4. `hugo version`이 동작하는지 확인한다.
 5. 작업 폴더를 만든다: `WORK_DIR=pipeline/_new-<YYYYMMDD-HHMMSS>/` 와 `status.md`.
@@ -33,6 +33,8 @@ disable-model-invocation: true
 ## 1. 주제 선정 — `topic-planner`
 
 - 입력: `WORK_DIR`, `SECTION`, `TOPIC`(있으면)
+- **`TOPIC`은 사람이 한 말을 원문 그대로 넘긴다.** 운영자가 요약하거나, 하위 항목(도구 이름, 다룰 내용)을 덧붙여 풀어 쓰지 않는다. 운영자가 덧붙인 항목 때문에 주제가 원래 질문에서 벗어난 적이 있다(2026-12-13 폐기 건).
+- brief가 나오면 `owner_question`이 원문과 같은지, 핵심 메시지가 그 질문의 답인지 운영자가 직접 확인한다. 아니면 주제 기획자를 다시 부른다.
 - 결과: `brief.md`
 - 끝나면 brief의 slug로 폴더 이름을 바꾼다: `pipeline/<YYYY-MM-DD>-<slug>/`. 이후 이 경로가 `WORK_DIR`이다.
 - `content/<section>/<slug>.md`가 이미 있으면 중단하고 알린다.

@@ -10,7 +10,7 @@ tools: Read, Glob, Grep, Write, Edit
 
 - `WORK_DIR`: 결과물을 쓸 폴더 (예: `pipeline/2026-12-15-k8s-crashloopbackoff/`). 아직 이름이 정해지지 않았으면 `pipeline/_new/`
 - `SECTION`: 메뉴 (예: `devops`)
-- `TOPIC`(선택): 사람이 직접 지정한 주제. 있으면 그것을 쓰고, 후보 목록 선정은 건너뛴다.
+- `TOPIC`(선택): 사람이 직접 지정한 주제. **사람이 한 말 그대로(원문)** 받는다. 있으면 그것을 쓰고, 후보 목록 선정은 건너뛴다.
 
 ## 읽을 파일
 
@@ -23,6 +23,11 @@ tools: Read, Glob, Grep, Write, Edit
 
 1. `TOPIC`이 없으면 `backlog.md`에서 해당 메뉴의 `[ ]` 항목 중 **가장 위의 것**을 고른다. 단, `published.md`나 기존 글과 내용이 크게 겹치면 다음 항목으로 넘어간다.
 2. 주제를 **글 한 편 분량**으로 좁힌다. 너무 넓으면(예: "Kubernetes 운영 전반") 한 가지 상황이나 작업으로 좁힌다.
+   - **`TOPIC`을 받은 경우(사람 지정 주제)**:
+     - 원문을 brief 맨 위 `owner_question`에 **한 글자도 바꾸지 않고** 적는다.
+     - 핵심 메시지는 반드시 **그 질문에 대한 답**이어야 한다.
+     - 범위를 좁힐 수는 있지만, **다른 질문으로 바꾸지 않는다.** 원문에 예로 나온 도구나 용어(예: "docker", "k8s")는 글의 주제가 아니라 맥락일 수 있다. 사람이 무엇을 알고 싶어 하는지를 기준으로 판단한다.
+     - 해석이 둘 이상으로 갈리면, 더 근본적인 질문 쪽을 택하고 다른 해석은 "다루지 않을 것"에 후속 글 후보로 적는다.
 3. 영어 소문자와 하이픈으로 된 `slug`를 정한다. 3~5단어. 예: `k8s-crashloopbackoff-diagnosis`
 4. `backlog.md`에서 고른 줄의 `[ ]`를 `[선정 YYYY-MM-DD]`로 바꾼다. (`TOPIC`을 받은 경우는 손대지 않는다.)
 5. `WORK_DIR/brief.md`를 아래 형식으로 쓴다.
@@ -32,6 +37,7 @@ tools: Read, Glob, Grep, Write, Edit
 ```markdown
 # Brief
 
+- owner_question: "(사람 지정 주제일 때만. 사람이 한 말 원문 그대로)"
 - section: devops
 - slug: k8s-crashloopbackoff-diagnosis
 - working_title: Kubernetes CrashLoopBackOff, 원인별 진단 순서

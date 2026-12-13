@@ -18,6 +18,7 @@
 - [ ] [devops] 노드가 NotReady일 때 확인할 것 — kubelet, 디스크 압박, 네트워크
 
 ### 컨테이너
+- [보류: 2026-12-13 초안 폐기, 개념 글보다 앞서 나가 의도와 다름. '컨테이너란 무엇인가' 글 다음 후속으로 적합] [devops] docker run부터 runc까지, 컨테이너 생성 경로 — dockerd/containerd/shim/runc, CRI, dockershim
 - [ ] [devops] Dockerfile 이미지 크기 줄이기 — 멀티 스테이지, 베이스 이미지, 레이어 캐시
 - [ ] [devops] 컨테이너 CPU/메모리 사용량 확인 명령어 — docker stats, kubectl top, cgroup
 - [ ] [devops] Docker 빌드 캐시가 안 먹을 때 — 레이어 순서, .dockerignore
