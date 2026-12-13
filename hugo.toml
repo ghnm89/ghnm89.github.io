@@ -1,11 +1,65 @@
 baseURL = 'https://ghnm89.github.io/'
-languageCode = 'en-us'
+locale = 'ko-kr'
+defaultContentLanguage = 'ko'
 title = 'Archive'
 theme = 'PaperMod'
-paginate = 10
+enableRobotsTXT = true
+enableEmoji = true
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
 
 [params]
-  author = "Hero"
+  env = 'production'
+  author = 'Hero'
+  description = '기술과 일상을 기록하는 블로그'
+  defaultTheme = 'auto'
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowRssButtonInSectionTermList = true
+  DateFormat = '2006년 1월 2일'
 
-[author]
-  name = "Hero"
+  [params.homeInfoParams]
+    Title = 'Archive'
+    Content = '기술과 일상을 기록하는 블로그입니다.'
+
+  [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/ghnm89'
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 0
+    keys = ['title', 'permalink', 'summary', 'content']
+
+[menu]
+  [[menu.main]]
+    identifier = 'archives'
+    name = '아카이브'
+    url = '/archives/'
+    weight = 10
+  [[menu.main]]
+    identifier = 'tags'
+    name = '태그'
+    url = '/tags/'
+    weight = 20
+  [[menu.main]]
+    identifier = 'search'
+    name = '검색'
+    url = '/search/'
+    weight = 30
+
+[markup.highlight]
+  noClasses = false
