@@ -13,6 +13,8 @@ enableEmoji = true
   home = ['HTML', 'RSS', 'JSON']
 
 [params]
+  # 홈 화면에 글을 모아 보여줄 메뉴(섹션) 목록. 메뉴를 추가하면 여기에도 추가한다.
+  mainSections = ['devops']
   env = 'production'
   author = 'Hero'
   description = '기술과 일상을 기록하는 블로그'
@@ -45,6 +47,13 @@ enableEmoji = true
     keys = ['title', 'permalink', 'summary', 'content']
 
 [menu]
+  # 주제 메뉴: weight 1~9. 새 메뉴는 content/<이름>/ 폴더와 함께 여기에 추가한다.
+  [[menu.main]]
+    identifier = 'devops'
+    name = 'DevOps'
+    url = '/devops/'
+    weight = 1
+  # 공통 메뉴
   [[menu.main]]
     identifier = 'archives'
     name = '아카이브'
