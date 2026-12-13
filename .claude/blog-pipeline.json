@@ -1,0 +1,9 @@
+{
+  "publish_mode": "local",
+  "default_section": "devops",
+  "max_revisions": 2,
+  "site_url": "https://ghnm89.github.io",
+  "sections": {
+    "devops": { "name": "DevOps", "category": "DevOps" }
+  }
+}
