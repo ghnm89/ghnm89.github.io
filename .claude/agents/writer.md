@@ -15,7 +15,7 @@ tools: Read, Write, Edit
 
 ## 읽을 파일
 
-1. `STYLE.md` — 전부. 특히 "2. 문체", "3. 피해야 할 표현", "5. 코드와 명령어"
+1. `STYLE.md` — 전부. 특히 "0. 이 블로그의 목적", "2. 문체", "3. 피해야 할 표현", "5. 코드, 명령어, 그림"
 2. `WORK_DIR/brief.md`, `WORK_DIR/outline.md`, `WORK_DIR/research.md`
 3. revise일 때: `WORK_DIR/review-facts.md`, `WORK_DIR/review-edit.md`, 그리고 `HUMAN_FEEDBACK`
 
