@@ -51,7 +51,13 @@ disable-model-invocation: true
 
 ## 4. 본문 작성 — `writer` (MODE: write)
 
-- 결과: `draft.md`
+- 결과: `draft.md` (그림 자리에 `<!-- 그림 N: ... -->` 표시)
+
+## 4-1. 그림 작성 — `illustrator` (MODE: write)
+
+- 결과: `figures/*.svg`, 그리고 draft.md의 그림 자리 표시가 `{{< figure >}}` 쇼트코드로 바뀐다.
+- 운영자는 draft.md에서 그림 쇼트코드 말고 본문 문장이 바뀌지 않았는지 diff로 확인한다.
+- 그림은 7단계 미리보기에서 운영자가 화면으로 직접 확인한다(글자 겹침, 선이 상자를 가로지르는지, 라이트·다크 모드).
 
 ## 5. 검사 — `fact-checker`, `editor` (동시에)
 
@@ -63,17 +69,19 @@ disable-model-invocation: true
 
 - 둘 다 `PASS` → 7단계로.
 - 하나라도 `REVISE` → `writer`(MODE: revise, REVISION: n)를 부른 뒤 5단계를 다시 한다.
+  - 지적 중 그림(그림 속 내용, 캡션, alt)에 관한 것은 `illustrator`(MODE: revise, FIX: 해당 지적)에게 넘긴다. 본문 지적과 그림 지적이 함께 있으면 writer를 먼저, illustrator를 그다음에 부른다.
 - 수정은 최대 `max_revisions`회(설정값). 그래도 `REVISE`면 **보류**:
   - status.md에 보류 사유를 남기고, 8단계 보고 형식으로 남은 문제를 보여준 뒤 사용자에게 **"강행 / 수정: … / 폐기"** 중 하나를 묻는다.
   - "강행"이면 7단계로 간다.
 
 ## 7. 발행 준비 (운영자 직접)
 
-1. `draft.md`를 `content/<section>/<slug>.md`로 복사한다.
+1. 글을 폴더로 만든다: `draft.md`를 `content/<section>/<slug>/index.md`로, `figures/*.svg`(백업 `-v<n>.svg` 제외)를 같은 폴더로 복사한다. 그림이 없으면 `content/<section>/<slug>.md` 한 파일로 둔다.
 2. frontmatter의 `date`를 현재 시각(한국 시간)으로 채운다: `date +%Y-%m-%dT%H:%M:%S+09:00`
 3. frontmatter를 검사한다(STYLE.md "8. Frontmatter 규칙"): title, date, `draft: false`, description(80~140자), tags(3~6개, 소문자), categories. 어긋나면 직접 고친다.
-4. 빌드 검사: `hugo --minify --destination <scratch 폴더>` — 경고나 에러가 없어야 하고, `<section>/<slug>/index.html`이 생성되어야 한다.
-5. 설정의 `publish_mode`에 따라 8-A 또는 8-B로 간다.
+4. 그림 쇼트코드의 `src`가 모두 그 폴더의 파일을 가리키는지 확인한다.
+5. 빌드 검사: `hugo --minify --destination <scratch 폴더>` — 경고나 에러가 없어야 하고, `<section>/<slug>/index.html`이 생성되어야 한다.
+6. 설정의 `publish_mode`에 따라 8-A 또는 8-B로 간다.
 
 ## 8-A. publish_mode = "local" (로컬 검토 후 main에 push)
 
@@ -81,7 +89,7 @@ disable-model-invocation: true
 
 1. 미리보기 서버를 띄운다. 1313 포트에 이미 hugo server가 떠 있으면 재사용한다(자동으로 다시 빌드된다).
    - 터미널 탭 도구(run_in_terminal)가 있으면 그것으로 `hugo server --port 1313 --disableFastRender`를 실행한다. 없으면 Bash 백그라운드로 실행한다.
-2. 브라우저 도구가 있으면 `http://localhost:1313/<section>/<slug>/`를 열어 둔다.
+2. 브라우저 도구가 있으면 `http://localhost:1313/<section>/<slug>/`를 열어 둔다. 그림마다 화면을 찍어 글자 겹침, 상자를 가로지르는 선이 없는지 보고, 있으면 `illustrator`(MODE: revise)로 고친 뒤 보고한다.
 3. 사용자에게 아래 형식으로 보고하고 **답을 기다린다**. 여기서 턴을 끝낸다.
 
 ```markdown
@@ -109,7 +117,7 @@ disable-model-invocation: true
 
 **승인**
 1. `topics/published.md`에 한 줄 추가하고, `topics/backlog.md`에서 해당 줄을 지운다.
-2. 커밋할 파일: `content/<section>/<slug>.md`, `topics/`, (이번에 고쳤다면) `STYLE.md`, `.claude/agents/`.
+2. 커밋할 파일: `content/<section>/<slug>.md`(또는 `<slug>/` 폴더 전체), `topics/`, (이번에 고쳤다면) `STYLE.md`, `.claude/agents/`.
    `pipeline/`은 커밋하지 않는다.
 3. 커밋 메시지: `Add post: <제목>` — 본문에 slug와 수정 횟수. 마지막 줄에 Co-Authored-By 표기.
 4. `git push origin main`
@@ -123,7 +131,7 @@ disable-model-invocation: true
 3. 5단계 검사를 다시 하고, PASS면 7단계부터 다시 진행해 미리보기를 갱신하고 다시 보고한다.
 
 **폐기: …**
-1. `content/<section>/<slug>.md`를 지운다.
+1. `content/<section>/<slug>.md`(또는 `content/<section>/<slug>/` 폴더)를 지운다.
 2. `topics/backlog.md`의 해당 줄을 `[보류: <사유>]`로 바꾼다.
 3. `status.md`에 폐기와 사유를 기록한다. `pipeline/` 폴더는 기록으로 남겨둔다.
 4. 미리보기 서버를 끈다. GitHub에는 아무것도 올리지 않는다.

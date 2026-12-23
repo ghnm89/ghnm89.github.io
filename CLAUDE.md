@@ -13,6 +13,7 @@ Hugo + PaperMod 테마로 만든 블로그. `main`에 push하면 GitHub Actions(
 | 2 | 자료 조사자 | `.claude/agents/researcher.md` | `research.md` |
 | 3 | 목차 설계자 | `.claude/agents/outliner.md` | `outline.md` |
 | 4 | 작성자 | `.claude/agents/writer.md` | `draft.md` |
+| 4-1 | 그림 작성자 | `.claude/agents/illustrator.md` | `figures/*.svg` |
 | 5 | 사실 검증자 | `.claude/agents/fact-checker.md` | `review-facts.md` |
 | 6 | 편집자 | `.claude/agents/editor.md` | `review-edit.md` |
 

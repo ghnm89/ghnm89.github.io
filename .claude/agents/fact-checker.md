@@ -13,9 +13,10 @@ tools: Read, Write, WebSearch, WebFetch
 
 ## 읽을 파일
 
-1. `WORK_DIR/draft.md`
-2. `WORK_DIR/research.md`
-3. `STYLE.md`의 "5. 코드, 명령어, 그림", "7. 정확성"
+1. `WORK_DIR/draft.md` (`{{< figure >}}` 쇼트코드의 caption, alt 포함)
+2. `WORK_DIR/figures/*.svg` — 텍스트로 읽는다. `<text>`, `<desc>`, 화살표가 잇는 상자가 그림의 주장이다
+3. `WORK_DIR/research.md`
+4. `STYLE.md`의 "5. 코드, 명령어, 그림", "7. 정확성"
 
 ## 할 일
 
@@ -25,6 +26,7 @@ tools: Read, Write, WebSearch, WebFetch
 3. research.md에 근거가 없거나 애매하면 **공식 문서를 직접 찾아** 확인한다.
 4. 명령어는 문법(옵션 이름, 순서, 따옴표)을 공식 문서 기준으로 확인한다.
 5. 참고 자료 링크가 실제 내용과 맞는지 확인한다.
+6. **그림도 본문과 같은 기준으로 검사한다.** 그림 속 이름과 필드, 화살표가 가리키는 관계와 방향, 순서, 전후 상태가 근거와 맞는지 본다. 지어낸 예시 값이나 명세 예시에 덧붙인 내용이 캡션에 밝혀져 있는지, 그림과 본문이 서로 모순되지 않는지도 본다. 위치는 "그림 N (파일명)의 '(그림 속 글귀)'"처럼 적는다.
 
 ## 판정 기준
 

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-labelledby="t d">
+  <title id="t">manifest가 config와 레이어들을 digest로 가리키는 구조</title>
+  <desc id="d">manifest 안에는 config 하나와 layers[0]부터 layers[2]까지의 descriptor(mediaType, digest, size)만 있다. 각 descriptor는 digest로 config와 레이어 blob을 가리킨다. config에는 Entrypoint, Cmd, Env 같은 실행 설정과 rootfs.diff_ids가, 레이어에는 tar로 묶은 파일 변경분이 들어 있다.</desc>
+  <style>
+    .sans { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, "D2Coding", monospace; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="410" rx="14" fill="#ffffff"/>
+
+  <!-- manifest -->
+  <rect x="30" y="40" width="250" height="206" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="48" y="68" class="sans" font-size="16" font-weight="700" fill="#3730a3">manifest</text>
+  <text x="128" y="68" class="sans" font-size="12.5" fill="#4b5563">이미지의 목차</text>
+  <g class="mono" font-size="13.5" fill="#1f2937">
+    <text x="48" y="106">config</text>
+    <text x="48" y="138">layers[0]</text>
+    <text x="48" y="170">layers[1]</text>
+    <text x="48" y="202">layers[2]</text>
+  </g>
+  <g class="mono" font-size="11.5" fill="#6366f1">
+    <text x="136" y="106">{…}</text>
+    <text x="136" y="138">{…}</text>
+    <text x="136" y="170">{…}</text>
+    <text x="136" y="202">{…}</text>
+  </g>
+  <line x1="46" y1="216" x2="264" y2="216" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="48" y="235" class="mono" font-size="11.5" fill="#4338ca">{…} = {mediaType, digest, size}</text>
+
+  <!-- arrows -->
+  <g stroke="#6b7280" stroke-width="1.8" fill="none" marker-end="url(#arr)">
+    <line x1="282" y1="102" x2="436" y2="95"/>
+    <line x1="282" y1="134" x2="436" y2="197"/>
+    <line x1="282" y1="166" x2="436" y2="251"/>
+    <line x1="282" y1="198" x2="436" y2="305"/>
+  </g>
+  <g class="mono" font-size="12" fill="#6b7280">
+    <text x="340" y="90">digest</text>
+    <text x="318" y="148" transform="rotate(22 318 148)">digest</text>
+    <text x="318" y="182" transform="rotate(29 318 182)">digest</text>
+    <text x="318" y="215" transform="rotate(34 318 215)">digest</text>
+  </g>
+
+  <!-- config -->
+  <rect x="440" y="40" width="290" height="110" rx="10" fill="#fff6e5" stroke="#e5a23a" stroke-width="2"/>
+  <text x="458" y="66" class="sans" font-size="15" font-weight="700" fill="#9a5b00">config</text>
+  <text x="514" y="66" class="sans" font-size="12.5" fill="#4b5563">실행 설정</text>
+  <g class="mono" font-size="13" fill="#1f2937">
+    <text x="458" y="92">Entrypoint · Cmd</text>
+    <text x="458" y="114">Env · WorkingDir · User</text>
+    <text x="458" y="136">rootfs.diff_ids</text>
+  </g>
+
+  <!-- layers -->
+  <g>
+    <rect x="440" y="175" width="290" height="44" rx="8" fill="#e8f1fb" stroke="#4a86c5" stroke-width="2"/>
+    <text x="458" y="202" class="mono" font-size="13.5" fill="#1e4e8c">layers[0]</text>
+    <text x="548" y="202" class="sans" font-size="12.5" fill="#374151">base · 파일 변경분 tar</text>
+    <rect x="440" y="229" width="290" height="44" rx="8" fill="#e8f1fb" stroke="#4a86c5" stroke-width="2"/>
+    <text x="458" y="256" class="mono" font-size="13.5" fill="#1e4e8c">layers[1]</text>
+    <text x="548" y="256" class="sans" font-size="12.5" fill="#374151">파일 변경분 tar</text>
+    <rect x="440" y="283" width="290" height="44" rx="8" fill="#e8f1fb" stroke="#4a86c5" stroke-width="2"/>
+    <text x="458" y="310" class="mono" font-size="13.5" fill="#1e4e8c">layers[2]</text>
+    <text x="548" y="310" class="sans" font-size="12.5" fill="#374151">파일 변경분 tar</text>
+  </g>
+  <text x="585" y="345" text-anchor="middle" class="sans" font-size="12" fill="#6b7280">index 0이 base, 뒤로 갈수록 위에 쌓임 · gzip이나 zstd로 압축 가능</text>
+
+  <!-- note -->
+  <rect x="30" y="358" width="700" height="38" rx="10" fill="#f6f7f9" stroke="#d1d5db" stroke-width="1"/>
+  <text x="380" y="382" text-anchor="middle" class="sans" font-size="13.5" fill="#374151">manifest는 파일도 설정도 직접 담지 않고, 각 조각을 digest로 가리키기만 합니다.</text>
+</svg>

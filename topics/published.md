@@ -4,3 +4,4 @@
 - 형식: `- YYYY-MM-DD [메뉴] 제목 — /메뉴/slug/ — 핵심 키워드`
 
 - 2026-12-14 [devops] 컨테이너란 정확히 무엇인가: 격리와 제한이 걸린 프로세스 — /devops/what-is-a-container-really/ — container, namespace, cgroup, 프로세스 격리
+- 2026-12-23 [devops] 컨테이너 이미지란 정확히 무엇인가: digest로 묶은 레이어와 설정 — /devops/what-is-a-container-image/ — container image, OCI, manifest, config, layer, digest
