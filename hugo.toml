@@ -28,6 +28,8 @@ enableEmoji = true
   TocOpen = false
   ShowRssButtonInSectionTermList = true
   DateFormat = '2006년 1월 2일'
+  # 조회수 집계(GoatCounter) 사이트 코드. https://<코드>.goatcounter.com 의 <코드> 부분. 비워 두면 집계하지 않는다.
+  goatcounter = 'ghnm89'
 
   [params.homeInfoParams]
     Title = 'Archive'

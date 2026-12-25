@@ -1,0 +1,6 @@
+{{- /* 조회수 집계(GoatCounter). hugo.toml의 params.goatcounter에 사이트 코드가 있고, 배포용 빌드일 때만 넣는다. */ -}}
+{{- if hugo.IsProduction -}}
+{{- with site.Params.goatcounter }}
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}
+{{- end -}}
