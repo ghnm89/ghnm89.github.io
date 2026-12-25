@@ -18,6 +18,7 @@ Hugo + PaperMod 테마로 만든 블로그. `main`에 push하면 GitHub Actions(
 | 6 | 편집자 | `.claude/agents/editor.md` | `review-edit.md` |
 
 - 공통 기준: `STYLE.md` (모든 역할이 읽는다)
+- 본문 글자 수 측정: `python3 scripts/count-body.py <글.md>` (운영자만 실행한다)
 - 설정: `.claude/blog-pipeline.json` — `publish_mode`가 `local`이면 로컬 미리보기 검토 후 main에 push, `pr`이면 PR 생성
 - 주제 목록: `topics/backlog.md`(후보), `topics/published.md`(발행됨)
 - 중간 결과물: `pipeline/<날짜-slug>/` — `.gitignore` 처리되어 GitHub에 올라가지 않는다 (pr 모드에서만 강제로 포함)

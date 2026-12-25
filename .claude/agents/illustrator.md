@@ -18,7 +18,7 @@ tools: Read, Write, Edit
 2. `WORK_DIR/outline.md` — 섹션별 "그림" 계획
 3. `WORK_DIR/draft.md` — 그림 자리 표시(`<!-- 그림 N: ... -->`)와 앞뒤 문단
 4. `WORK_DIR/research.md` — 그림에 들어갈 사실의 근거
-5. 참고할 완성 예: `content/devops/what-is-a-container-image/` 의 SVG 4개 (스타일 기준)
+5. 참고할 완성 예: `content/devops/what-is-a-container-image/` 의 SVG 4개(`image-structure.svg`, `layer-whiteout.svg`, `tag-digest.svg`, `image-to-container.svg`) — **색과 상자 모양만** 참고한다. 폭 760에 작은 글자를 쓴 이전 규격이므로 크기와 배치는 따라 하지 않는다
 
 ## MODE: write
 
@@ -39,13 +39,13 @@ tools: Read, Write, Edit
 
 모든 그림이 한 블로그의 그림처럼 보이도록 아래를 지킨다.
 
-- **캔버스**: `viewBox="0 0 760 H"`, `width="760"`. 높이 H는 내용에 맞춘다(보통 380~480).
-- **바탕**: 맨 처음에 `<rect width="760" height="H" rx="14" fill="#ffffff"/>`. 다크 모드에서도 읽히게 하는 장치이므로 빼지 않는다.
+- **캔버스**: `viewBox="0 0 480 H"`, `width="480"`. 높이 H는 내용에 맞춘다(보통 360~640). 폰의 본문 폭이 약 350px이라 그림이 0.7배쯤으로 줄어든다. 요소는 **세로로 쌓고**, 나란히 놓는 상자는 두 개까지로 한다. 한 그림에 다 들어가지 않으면 글자를 줄이지 말고 내용을 줄인다.
+- **바탕**: 맨 처음에 `<rect width="480" height="H" rx="14" fill="#ffffff"/>`. 다크 모드에서도 읽히게 하는 장치이므로 빼지 않는다.
 - **접근성**: `role="img"`, `<title>`(캡션과 같은 뜻), `<desc>`(그림 내용을 문장으로)를 넣는다.
 - **글꼴**: `<style>`에 두 클래스를 정의해 쓴다.
   - `.sans { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }`
   - `.mono { font-family: "SF Mono", Menlo, Consolas, "D2Coding", monospace; }` (경로, 필드 이름, 명령어, 해시)
-- **글자 크기**: 본문 12~15, 상자 제목 14~16(굵게). 12 미만은 쓰지 않는다.
+- **글자 크기**: 본문 14~16, 상자 제목 16~18(굵게). **14 미만은 쓰지 않는다.** 한 줄은 한글 약 30자를 넘기지 않는다.
 - **색 (채움 / 테두리 / 글자)** — 같은 종류는 글이 달라도 같은 색으로 칠한다.
 
 | 쓰임 | 채움 | 테두리 | 글자 |

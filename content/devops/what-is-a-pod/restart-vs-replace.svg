@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 624" width="480" height="624" role="img" aria-labelledby="t d">
+  <title id="t">컨테이너 재시작과 Pod 교체의 전후 비교</title>
+  <desc id="d">위: 컨테이너 재시작. UID A, IP A인 같은 Pod 안에서 종료된 앱 컨테이너만 새 앱 컨테이너로 바뀌고 pause 컨테이너와 볼륨은 그대로다. 아래: Pod 교체. UID A, IP A인 이전 Pod가 사라지고 UID B, IP B인 새 Pod가 생긴다. 앱 컨테이너, pause 컨테이너, emptyDir이 모두 새것이고 같은 노드라는 보장이 없다.</desc>
+  <style>
+    .sans { font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; }
+    .mono { font-family: "SF Mono", Menlo, Consolas, "D2Coding", monospace; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+  </defs>
+  <rect width="480" height="624" rx="14" fill="#ffffff"/>
+  <text x="24" y="36" text-anchor="start" class="sans" font-size="17" font-weight="700" fill="#1f2937">컨테이너 재시작</text>
+  <text x="24" y="60" text-anchor="start" class="sans" font-size="14" fill="#374151">같은 노드, 같은 Pod에서 앱 컨테이너만 바뀝니다.</text>
+  <rect x="24" y="76" width="190" height="190" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="119" y="101" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#3730a3">Pod</text>
+  <text x="119" y="123" text-anchor="middle" class="mono" font-size="14" fill="#3730a3">UID A · IP A</text>
+  <rect x="36" y="136" width="166" height="34" rx="6" fill="#fde2e2" stroke="none" stroke-width="1.8"/>
+  <text x="119.0" y="158.0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#c62828">앱 컨테이너 종료</text>
+  <rect x="36" y="178" width="166" height="34" rx="6" fill="#f6f7f9" stroke="#9ca3af" stroke-width="1.8"/>
+  <text x="119.0" y="200.0" text-anchor="middle" class="sans" font-size="14" fill="#374151">pause 컨테이너</text>
+  <rect x="36" y="220" width="166" height="34" rx="6" fill="#e8f1fb" stroke="#4a86c5" stroke-width="1.8"/>
+  <text x="119.0" y="242.0" text-anchor="middle" class="sans" font-size="14" fill="#1e4e8c">볼륨</text>
+  <rect x="266" y="76" width="190" height="190" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="361" y="101" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#3730a3">같은 Pod</text>
+  <text x="361" y="123" text-anchor="middle" class="mono" font-size="14" fill="#3730a3">UID A · IP A</text>
+  <rect x="278" y="136" width="166" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="361.0" y="158.0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#166534">새 앱 컨테이너</text>
+  <rect x="278" y="178" width="166" height="34" rx="6" fill="#f6f7f9" stroke="#9ca3af" stroke-width="1.8"/>
+  <text x="361.0" y="200.0" text-anchor="middle" class="sans" font-size="14" fill="#374151">pause 컨테이너</text>
+  <rect x="278" y="220" width="166" height="34" rx="6" fill="#e8f1fb" stroke="#4a86c5" stroke-width="1.8"/>
+  <text x="361.0" y="242.0" text-anchor="middle" class="sans" font-size="14" fill="#1e4e8c">볼륨</text>
+  <line x1="219" y1="153" x2="261" y2="153" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <text x="240" y="142" text-anchor="middle" class="sans" font-size="14" fill="#4b5563">재시작</text>
+  <line x1="24" y1="288" x2="456" y2="288" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="24" y="318" text-anchor="start" class="sans" font-size="17" font-weight="700" fill="#1f2937">Pod 교체</text>
+  <text x="24" y="342" text-anchor="start" class="sans" font-size="14" fill="#374151">환경이 통째로 바뀌고, 같은 노드라는 보장이 없습니다.</text>
+  <rect x="24" y="358" width="190" height="190" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="119" y="383" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#3730a3">사라지는 Pod</text>
+  <text x="119" y="405" text-anchor="middle" class="mono" font-size="14" fill="#3730a3">UID A · IP A</text>
+  <rect x="36" y="418" width="166" height="34" rx="6" fill="#f6f7f9" stroke="#9ca3af" stroke-width="1.8"/>
+  <text x="119.0" y="440.0" text-anchor="middle" class="sans" font-size="14" fill="#374151">앱 컨테이너</text>
+  <rect x="36" y="460" width="166" height="34" rx="6" fill="#f6f7f9" stroke="#9ca3af" stroke-width="1.8"/>
+  <text x="119.0" y="482.0" text-anchor="middle" class="sans" font-size="14" fill="#374151">pause 컨테이너</text>
+  <rect x="36" y="502" width="166" height="34" rx="6" fill="#e8f1fb" stroke="#4a86c5" stroke-width="1.8"/>
+  <text x="119.0" y="524.0" text-anchor="middle" class="mono" font-size="14" fill="#1e4e8c">emptyDir</text>
+  <rect x="266" y="358" width="190" height="190" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="361" y="383" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#3730a3">새 Pod</text>
+  <text x="361" y="405" text-anchor="middle" class="mono" font-size="14" fill="#3730a3">UID B · IP B</text>
+  <rect x="278" y="418" width="166" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="361.0" y="440.0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#166534">새 앱 컨테이너</text>
+  <rect x="278" y="460" width="166" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="361.0" y="482.0" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#166534">새 pause 컨테이너</text>
+  <rect x="278" y="502" width="166" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="361.0" y="524.0" text-anchor="middle" class="mono" font-size="14" font-weight="700" fill="#166534">새 emptyDir</text>
+  <line x1="219" y1="435" x2="261" y2="435" stroke="#4b5563" stroke-width="2" marker-end="url(#a)"/>
+  <text x="240" y="424" text-anchor="middle" class="sans" font-size="14" fill="#4b5563">교체</text>
+  <rect x="24" y="566" width="432" height="38" rx="10" fill="#f6f7f9" stroke="#d1d5db" stroke-width="1.8"/>
+  <rect x="129" y="577" width="16" height="16" rx="3" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="155" y="590" text-anchor="start" class="sans" font-size="14" fill="#374151">초록색은 새로 만들어진 것입니다.</text>
+</svg>
