@@ -48,6 +48,12 @@ enableEmoji = true
     minMatchCharLength = 0
     keys = ['title', 'permalink', 'summary', 'content']
 
+  # 검색 엔진 소유 확인 코드. 등록 상태를 유지하려면 지우지 않는다.
+  [params.analytics.google]
+    SiteVerificationTag = '7qxqnanync08TIOlFObUCgXbvaJjSMCLlfPX8Qf32JM'
+  [params.analytics.naver]
+    SiteVerificationTag = '3073684f3303eef818ad2e617604d9c2c6fd1596'
+
 [menu]
   # 주제 메뉴: weight 1~9. 새 메뉴는 content/<이름>/ 폴더와 함께 여기에 추가한다.
   [[menu.main]]
